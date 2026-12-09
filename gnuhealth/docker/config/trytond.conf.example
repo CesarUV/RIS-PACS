@@ -1,0 +1,8 @@
+[database]
+uri = postgresql://gnuhealth:__POSTGRES_PASSWORD__@postgres-gnuhealth:5432/
+path = /app/attach
+
+[web]
+listen = 0.0.0.0:8000
+root = /app/sao
+

@@ -1,0 +1,61 @@
+# Credenciales y variables privadas
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.htpasswd
+
+# Certificados generados localmente
+/nginx/ssl/
+/certificados-investigadores/
+
+# Almacenamiento y bases de datos
+/orthanc/data/
+/orthanc/data-respaldo*/
+/gnuhealth/postgres-data/
+/gnuhealth/docker/attach/
+/gnuhealth/cache/
+
+# Configuraciones privadas de GNU Health
+/gnuhealth/docker/config/trytond.conf
+/migracion-docker/gnuhealth/config/trytond.conf
+
+# Archivos médicos
+*.dcm
+*.DCM
+*.dicom
+*.mrb
+*.nii
+*.nii.gz
+*.nrrd
+
+# Entornos y dependencias locales
+.venv/
+venv/
+venv-control/
+node_modules/
+__pycache__/
+*.pyc
+
+# Respaldos
+respaldos/
+*.bak*
+*.backup*
+*.respaldo*
+*.antes-*
+portal-respaldo*/
+
+# Registros y archivos temporales
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Configuracion local generada
+/.runtime/
+/.runtime-*/
+/dispositivos-externos/

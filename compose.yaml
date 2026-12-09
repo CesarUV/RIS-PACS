@@ -1,0 +1,26 @@
+name: gnuhealth-orthanc-ohif
+services:
+  orthanc:
+    image: orthancteam/orthanc:25.12.3
+    restart: unless-stopped
+    ports:
+    - 127.0.0.1:8043:8042
+    - 127.0.0.1:4243:4242
+    volumes:
+    - ./orthanc/data:/var/lib/orthanc/db
+    - ./orthanc/scripts:/scripts:ro
+    - ${EXTERNAL_MEDIA_DIR:-./dispositivos-externos}:/mnt/dispositivos-externos:ro
+    environment:
+      ORTHANC__NAME: Orthanc Tesis
+      ORTHANC__AUTHENTICATION_ENABLED: 'true'
+      ORTHANC__LUA_SCRIPTS: '["/scripts/permisos.lua"]'
+      ORTHANC__REGISTERED_USERS: '{"admin": "${ORTHANC_ADMIN_PASSWORD:?Definir contrasena}",
+        "profesor": "${ORTHANC_PROFESOR_PASSWORD:?Definir contrasena}", "investigador":
+        "${ORTHANC_INVESTIGADOR_PASSWORD:?Definir contrasena}"}'
+      DICOM_WEB_PLUGIN_ENABLED: 'true'
+      OHIF_PLUGIN_ENABLED: 'true'
+      ORTHANC__ORTHANC_EXPLORER_2__UI_OPTIONS__ENABLE_MULTI_LABELS_SEARCH: 'true'
+      STONE_WEB_VIEWER_PLUGIN_ENABLED: 'true'
+      ORTHANC__DICOM_AET: ORTHANCTESIS
+      ORTHANC__STORAGE_DIRECTORY: /var/lib/orthanc/db
+      ORTHANC__INDEX_DIRECTORY: /var/lib/orthanc/db

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 100 100" fill="none"
+    stroke="#31596A" stroke-width="2.4"
+    stroke-linecap="round" stroke-linejoin="round">
+    
+        <path d="M20 12V35Q20 59 42 59Q64 59 64 35V12"/>
+        <rect x="16" y="7" width="8" height="13" rx="3"/>
+        <rect x="60" y="7" width="8" height="13" rx="3"/>
+        <path d="M42 59V70Q42 90 63 90Q84 90 84 70V52"/>
+        <circle cx="84" cy="42" r="10"/>
+        <circle cx="84" cy="42" r="4"/>
+    
+    </svg>

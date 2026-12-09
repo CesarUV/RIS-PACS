@@ -1,0 +1,8 @@
+sao/node_modules
+sao/tests
+sao/.git
+config/
+attach/
+.env
+*.log
+__pycache__

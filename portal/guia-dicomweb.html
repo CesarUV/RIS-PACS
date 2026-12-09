@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de integración | RIS/PACS</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #f5f7fa;
+    color: #243447;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+header {
+    background: #17354c;
+    color: white;
+    padding: 22px 6%;
+}
+header a { color: white; text-decoration: none; }
+main { max-width: 1050px; margin: auto; padding: 32px 20px; }
+h1 { font-size: 34px; margin-bottom: 8px; }
+h2 { color: #17354c; margin-top: 38px; }
+h3 { color: #17354c; }
+.subtitle { color: #526575; }
+.api {
+    background: #e5eff6;
+    border: 1px solid #c5d9e7;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+.step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    border: 1px solid #d8dfe6;
+    border-left: 7px solid var(--color);
+    border-radius: 10px;
+    margin: 14px 0;
+    padding: 18px;
+    box-shadow: 0 3px 8px #00000008;
+}
+.number {
+    background: var(--color);
+    min-width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: bold;
+    border-radius: 10px;
+}
+.step h3 { margin: 0 0 5px; }
+.step p { margin: 0; }
+details {
+    background: white;
+    border: 1px solid #d8dfe6;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 12px 0;
+}
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #17354c;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #d8dfe6;
+    overflow-wrap: anywhere;
+}
+th { background: #e5eff6; }
+pre {
+    background: #172b3b;
+    color: #eaf3fa;
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+}
+code { overflow-wrap: anywhere; }
+a { color: #176b87; }
+.button {
+    display: inline-block;
+    background: #176b87;
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+}
+.note {
+    background: #fff5d8;
+    border-left: 4px solid #dfb44e;
+    padding: 14px;
+}
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #627487;
+}
+@media(max-width:600px) {
+    .step { gap: 12px; padding: 12px; }
+    .number { min-width: 42px; height: 42px; }
+    h1 { font-size: 27px; }
+}
+</style>
+<!-- INICIO ESTILO LAVANDA -->
+<style>
+
+/* Identidad visual del portal de investigacion */
+
+:root {
+    --lavanda: #ded9ef;
+    --lavanda-claro: #efecf7;
+    --lavanda-medio: #b5a9d5;
+    --violeta: #74649d;
+    --texto: #393448;
+}
+
+body {
+    background: #f7f6fa;
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #e2ddef;
+    color: #514466;
+    border-bottom: 1px solid #cfc5e3;
+    padding: 25px 6%;
+}
+
+header a {
+    color: #74649d;
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+header strong {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+main {
+    max-width: 1000px;
+    padding: 38px 24px;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    color: #453950;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+h2 {
+    font-size: 29px;
+    margin-top: 48px;
+}
+
+h3 {
+    font-size: 21px;
+}
+
+.subtitle {
+    color: #716a80;
+}
+
+.api {
+    background: linear-gradient(
+        135deg, #eeeaf8, #dcd5ed
+    );
+    border: 1px solid #c8bedf;
+    border-radius: 24px;
+    padding: 25px;
+    margin: 28px 0;
+    box-shadow: 0 5px 15px #74649d0d;
+}
+
+.api code {
+    display: inline-block;
+    background: #ffffffa8;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    color: #514466;
+}
+
+.step {
+    background: #fdfcfe;
+    border: 1px solid #e1dbea;
+    border-left: 6px solid var(--color);
+    border-radius: 22px;
+    padding: 20px;
+    margin: 13px 0;
+    box-shadow: 0 4px 12px #74649d09;
+    transition: background .2s, border-color .2s;
+}
+
+.step:hover {
+    background: #f7f4fc;
+    border-color: #c8bedf;
+    border-left-color: var(--color);
+}
+
+.number {
+    border-radius: 18px;
+    color: #453950;
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 30px;
+}
+
+.step h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.step p {
+    color: #625c70;
+    font-size: 14px;
+}
+
+details {
+    background: #fdfcfe;
+    border: 1px solid #d8cfe8;
+    border-radius: 24px;
+    padding: 0;
+    margin: 15px 0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px #74649d0b;
+}
+
+summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 24px;
+    background: #e5dff2;
+    color: #514466;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+    border-radius: 23px;
+    transition: background .2s;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::marker {
+    content: "";
+}
+
+summary::after {
+    content: "+";
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: #c9bedf;
+    color: #514466;
+    border-radius: 50%;
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+}
+
+summary:hover {
+    background: #dcd4ed;
+}
+
+details[open] summary {
+    border-radius: 23px 23px 0 0;
+    background: #dcd4ed;
+    border-bottom: 1px solid #cec3e2;
+}
+
+details[open] summary::after {
+    content: "−";
+    background: #74649d;
+    color: white;
+}
+
+details > :not(summary) {
+    margin-left: 24px;
+    margin-right: 24px;
+}
+
+details > :last-child {
+    margin-bottom: 26px;
+}
+
+details > table {
+    width: calc(100% - 48px);
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e1dbea;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+th {
+    background: #ded6ee;
+    color: #514466;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e5dfef;
+}
+
+tr:nth-child(even) td {
+    background: #f4f1fa;
+}
+
+pre {
+    background: #3d344e;
+    color: #f4effa;
+    border: 1px solid #554766;
+    border-radius: 16px;
+    padding: 20px;
+    font-size: 13px;
+}
+
+.button {
+    background: #74649d;
+    border-radius: 30px;
+    padding: 12px 23px;
+    transition: background .2s;
+}
+
+.button:hover {
+    background: #5e4f87;
+}
+
+.note {
+    background: #f0eaf8;
+    border-left: 4px solid #a998c9;
+    border-radius: 12px;
+    color: #514466;
+}
+
+a {
+    color: #69558f;
+}
+
+header a:focus-visible,
+summary:focus-visible,
+.button:focus-visible {
+    outline: 3px solid #74649d;
+    outline-offset: -3px;
+}
+
+footer {
+    color: #81758e;
+    border-top: 1px solid #e2dbea;
+    background: #efebf6;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 29px; }
+    h2 { font-size: 25px; }
+    main { padding: 24px 15px; }
+    summary { padding: 16px; font-size: 17px; }
+    .step { padding: 15px; }
+    .number { border-radius: 13px; }
+    details > :not(summary) {
+        margin-left: 14px;
+        margin-right: 14px;
+    }
+    details > table {
+        width: calc(100% - 28px);
+    }
+}
+
+</style>
+<!-- FIN ESTILO LAVANDA -->
+<!-- INICIO ICONOS GUIA -->
+<style>
+
+body {
+    background: #ffffff;
+}
+
+.step {
+    background: #ffffff;
+    border-color: #e5dfef;
+    border-left-color: var(--color);
+    border-radius: 24px;
+    padding: 22px;
+    gap: 22px;
+    box-shadow: 0 4px 14px rgba(116,100,157,.06);
+}
+
+.step:hover {
+    background: #faf8fe;
+}
+
+.step > div:not(.number) {
+    flex: 1;
+    min-width: 0;
+}
+
+.guide-icon {
+    order: 3;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    color: #9585b7;
+    margin-left: auto;
+    margin-right: 6px;
+    transition: transform .2s, color .2s;
+}
+
+.step:hover .guide-icon {
+    color: #74649d;
+    transform: translateY(-2px);
+}
+
+details {
+    background: #ffffff;
+    border-radius: 25px;
+}
+
+summary {
+    background: #e5dff2;
+}
+
+details[open] summary {
+    background: #dcd4ed;
+}
+
+.api {
+    background: #eeeaf7;
+}
+
+footer {
+    background: #ffffff;
+}
+
+@media (max-width: 600px) {
+    .guide-icon {
+        width: 36px;
+        height: 36px;
+        margin-right: 0;
+    }
+
+    .step {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .step h3 {
+        font-size: 18px;
+    }
+}
+
+</style>
+<!-- FIN ICONOS GUIA -->
+<!-- INICIO DISENO ETAPAS -->
+<style>
+
+
+body {
+    background: #ffffff;
+}
+
+main {
+    max-width: 1280px;
+}
+
+/* GUIA RAPIDA */
+
+.quick-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 78px 18px;
+    padding-top: 60px;
+    margin-bottom: 40px;
+}
+
+.quick-grid .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 1 calc((100% - 54px) / 4);
+    min-width: 0;
+    padding: 18px 0 0;
+    gap: 0;
+    margin: 0;
+    border: 2px solid var(--color);
+    border-radius: 25px;
+    background: var(--color);
+    box-shadow: none;
+}
+
+.quick-grid .number {
+    position: absolute;
+    top: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    color: #55486b;
+    font-family: Georgia, serif;
+    font-size: 62px;
+    font-weight: 400;
+    height: 65px;
+}
+
+.quick-grid .guide-icon {
+    order: 1;
+    width: 43px;
+    height: 43px;
+    margin: 0 auto 12px;
+    color: #514466;
+}
+
+.quick-grid .step > div:not(.number) {
+    display: contents;
+}
+
+.quick-grid .step h3 {
+    order: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 55px;
+    padding: 0 12px;
+    margin: 0 0 14px;
+    font-size: 20px;
+    color: #393448;
+}
+
+.quick-grid .step p {
+    order: 3;
+    align-self: stretch;
+    flex: 1;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 20px;
+    margin: 0;
+    font-size: 14px;
+    color: #514b5f;
+    line-height: 1.6;
+}
+
+.quick-grid .step:hover {
+    background: var(--color);
+    border-color: var(--color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #74649d15;
+}
+
+.quick-grid .step {
+    transition: transform .2s, box-shadow .2s;
+}
+
+/* DOCUMENTACION TECNICA */
+
+details {
+    background: #ffffff;
+    border: 1px solid #e2dbea;
+    border-radius: 24px;
+    margin: 16px 0;
+    box-shadow: 0 4px 12px #74649d0a;
+}
+
+summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    background: #ffffff;
+    border-left: 6px solid var(--doc-color);
+    border-radius: 23px;
+    padding: 18px 24px;
+}
+
+.doc-number {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background: var(--doc-color);
+    color: #453950;
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.doc-title {
+    flex: 1;
+    font-size: 21px;
+    color: #453950;
+}
+
+.doc-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    color: #9585b7;
+}
+
+summary::after {
+    background: #e5dff2;
+    color: #74649d;
+}
+
+summary:hover {
+    background: #f7f4fc;
+}
+
+details[open] summary {
+    background: #f3eff9;
+    border-radius: 23px 23px 0 0;
+    border-bottom: 1px solid #e2dbea;
+}
+
+details[open] summary::after {
+    background: #74649d;
+    color: white;
+}
+
+/* ADAPTACION A PANTALLAS */
+
+@media (max-width: 950px) {
+    .quick-grid .step {
+        flex-basis: calc((100% - 36px) / 3);
+    }
+}
+
+@media (max-width: 700px) {
+    .quick-grid .step {
+        flex-basis: calc((100% - 18px) / 2);
+    }
+
+    .doc-title {
+        font-size: 17px;
+    }
+
+    .doc-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    summary {
+        padding: 15px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .quick-grid .step {
+        flex-basis: 100%;
+    }
+
+    .doc-icon {
+        display: none;
+    }
+
+    .doc-number {
+        width: 40px;
+        height: 40px;
+        font-size: 23px;
+    }
+}
+
+
+</style>
+<!-- FIN DISENO ETAPAS -->
+
+
+<!-- INICIO PALETA CELESTE -->
+<style>
+
+
+:root {
+    --texto: #34485a;
+    --azul: #385d7a;
+    --celeste: #dcebf7;
+}
+
+body {
+    background: #ffffff;
+    color: #34485a;
+}
+
+/* Encabezado */
+
+header {
+    position: relative;
+    min-height: 105px;
+    background: #dcebf7;
+    color: #385d7a;
+    border-bottom: 1px solid #bdd8ee;
+}
+
+header a {
+    color: #385d7a;
+}
+
+h1, h2, h3 {
+    color: #385d7a;
+}
+
+.subtitle {
+    color: #617487;
+}
+
+/* Direccion de la API */
+
+.api {
+    background: #eaf3fa;
+    border: 1px solid #c5dced;
+    border-radius: 22px;
+}
+
+.api code {
+    background: #ffffff;
+    color: #385d7a;
+}
+
+/* Tarjetas de los siete pasos */
+
+.quick-grid .step {
+    background: var(--color);
+    border: 1.5px solid var(--color);
+    border-radius: 25px;
+    box-shadow: 0 4px 12px #385d7a08;
+}
+
+.quick-grid .step:hover {
+    background: var(--color);
+    border-color: var(--color);
+}
+
+.quick-grid .number {
+    color: #6388a7;
+}
+
+.quick-grid .step:nth-child(3) .number,
+.quick-grid .step:nth-child(6) .number {
+    color: #9683b0;
+}
+
+.quick-grid .step:nth-child(7) .number {
+    color: #779783;
+}
+
+.quick-grid .guide-icon {
+    color: #385d7a;
+    stroke-width: 1.6;
+}
+
+.quick-grid .step h3 {
+    color: #34485a;
+}
+
+.quick-grid .step p {
+    background: #ffffff;
+    color: #485766;
+}
+
+/* Documentacion tecnica */
+
+details {
+    background: #ffffff;
+    border: 1px solid #dbe4ec;
+    border-radius: 24px;
+    box-shadow: 0 4px 10px #385d7a08;
+}
+
+summary {
+    background: #ffffff;
+    border-left: 6px solid var(--doc-color);
+    border-radius: 23px;
+}
+
+.doc-number {
+    background: var(--doc-color);
+    border: 0;
+    color: #385d7a;
+}
+
+.doc-title {
+    color: #385d7a;
+}
+
+.doc-icon {
+    color: #7699b5;
+}
+
+summary::after {
+    background: #dcebf7;
+    color: #385d7a;
+}
+
+summary:hover {
+    background: #f0f6fb;
+}
+
+details[open] summary {
+    background: #eaf3fa;
+    border-bottom: 1px solid #d5e4ef;
+}
+
+details[open] summary::after {
+    background: #527b9c;
+    color: #ffffff;
+}
+
+/* Tablas y bloques de codigo */
+
+table {
+    border-color: #dbe4ec;
+}
+
+th {
+    background: #dcebf7;
+    color: #385d7a;
+}
+
+th, td {
+    border-bottom-color: #dbe4ec;
+}
+
+tr:nth-child(even) td {
+    background: #f3f7fb;
+}
+
+pre {
+    background: #293f52;
+    border-color: #385d7a;
+    color: #f0f6fb;
+}
+
+.note {
+    background: #eaf3fa;
+    border-left: 4px solid #8eb6d6;
+    color: #385d7a;
+}
+
+/* Botones */
+
+.button {
+    background: #527b9c;
+    color: #ffffff;
+    border-radius: 30px;
+}
+
+.button:hover {
+    background: #385d7a;
+}
+
+a {
+    color: #385d7a;
+}
+
+footer {
+    background: #ffffff;
+    color: #758b9c;
+    border-top: 1px solid #dbe4ec;
+}
+
+/* Conservar espacio para el logo universitario */
+
+.logo-universidad {
+    position: absolute;
+    top: 50%;
+    right: 6%;
+    transform: translateY(-50%);
+    width: 180px;
+    max-height: 75px;
+    object-fit: contain;
+}
+
+header:has(.logo-universidad) {
+    padding-right: 240px;
+}
+
+@media (max-width: 600px) {
+    .logo-universidad {
+        width: 105px;
+        right: 18px;
+    }
+
+    header:has(.logo-universidad) {
+        padding-right: 135px;
+    }
+}
+
+
+</style>
+<!-- FIN PALETA CELESTE -->
+<!-- INICIO PALETA PASTEL -->
+<style>
+
+.quick-grid .step {
+    background: var(--color);
+    border: 1.5px solid var(--color);
+}
+
+.quick-grid .step:hover {
+    background: var(--color);
+    border-color: var(--color);
+}
+
+.quick-grid .step p {
+    background: #ffffff;
+}
+
+.doc-number {
+    background: var(--doc-color);
+}
+
+summary {
+    background: #ffffff;
+    border-left: 6px solid var(--doc-color);
+}
+
+summary:hover,
+details[open] summary {
+    background: #f1f7fc;
+}
+
+.quick-grid .step:nth-child(1) .number {
+    color: #C35F9E;
+}
+
+.quick-grid .step:nth-child(2) .number {
+    color: #B368BB;
+}
+
+.quick-grid .step:nth-child(3) .number {
+    color: #9866C5;
+}
+
+.quick-grid .step:nth-child(4) .number {
+    color: #8275C7;
+}
+
+.quick-grid .step:nth-child(5) .number {
+    color: #6688CD;
+}
+
+.quick-grid .step:nth-child(6) .number {
+    color: #4C9ACB;
+}
+
+.quick-grid .step:nth-child(7) .number {
+    color: #329DC6;
+}
+
+</style>
+<!-- FIN PALETA PASTEL -->
+
+<style>
+#test-connection {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+#test-connection:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+#connection-result {
+    margin-top: 20px;
+    padding: 22px 25px;
+    border: 1px solid #c5dced;
+    border-radius: 20px;
+    background: #eef5fb;
+    color: #385d7a;
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+#connection-result[hidden] {
+    display: none;
+}
+
+#connection-result.success {
+    background: #edf7f0;
+    border-color: #b8d9c1;
+    color: #326344;
+}
+
+#connection-result.warning {
+    background: #fff7e8;
+    border-color: #ead4aa;
+    color: #896329;
+}
+
+#connection-result.error {
+    background: #fceef0;
+    border-color: #e8bec5;
+    color: #944c59;
+}
+
+.raw-response {
+    font-size: 13px;
+    margin-top: 14px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <strong>RIS/PACS · INVESTIGACIÓN</strong>
+    <br><a href="/portal/">← Volver al portal</a>
+<img class="logo-universidad" src="/portal/assets/logo-uv.png" alt="Universidad de Valparaíso">
+</header>
+
+<main>
+
+<h1>Guía de conexión DICOMweb</h1>
+<p class="subtitle">
+Consulta, recupera, procesa y almacena imágenes médicas
+desde tu propio entorno de investigación.
+</p>
+
+<div class="api">
+    <strong>Dirección de la API DICOMweb</strong>
+    <br>
+    <code>https://@RIS_PACS_SERVER_IP@/dicom-web</code>
+    <p>HTTPS · Puerto 443 · Autenticación HTTP Basic</p>
+</div>
+
+<h2>Comienza en 7 pasos</h2>
+<p>Desde la conexión inicial hasta el almacenamiento de tus resultados.</p>
+
+<div class="quick-grid">
+<div class="step" style="--color:#F2B8DB">
+    <div class="number">1</div>
+    <svg class="guide-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <rect x="16" y="3" width="16" height="12" rx="2"/>
+    <path d="M24 15v10M18 19h12M10 29v-4h28v4"/>
+    <rect x="2" y="29" width="16" height="12" rx="2"/>
+    <rect x="30" y="29" width="16" height="12" rx="2"/>
+    <path d="M10 41v4M38 41v4M5 45h10M33 45h10"/>
+    
+    </svg>
+    
+    <div>
+        <h3>Conéctate a la red</h3>
+        <p>Utiliza una red institucional autorizada y comprueba
+        que puedes acceder al portal RIS/PACS.</p>
+    </div>
+</div>
+
+<div class="step" style="--color:#E7BCE9">
+    <div class="number">2</div>
+    <svg class="guide-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <path d="M24 3L42 10v13c0 11-9 18-18 23C15 41 6 34 6 23V10Z"/>
+    <rect x="15" y="20" width="18" height="15" rx="3"/>
+    <path d="M19 20v-5a5 5 0 0110 0v5"/>
+    <circle cx="24" cy="27" r="2"/>
+    <path d="M24 29v3"/>
+    
+    </svg>
+    
+    <div>
+        <h3>Obtén tus credenciales</h3>
+        <p>Solicita al administrador una cuenta de investigación.
+        Utiliza únicamente tus credenciales autorizadas.</p>
+    </div>
+</div>
+
+<div class="step" style="--color:#D5B8EE">
+    <div class="number">3</div>
+    <svg class="guide-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <rect x="3" y="5" width="42" height="31" rx="4"/>
+    <path d="M3 12h42M18 20l-6 5 6 5M30 20l6 5-6 5M26 18l-4 14"/>
+    <path d="M24 36v8M15 44h18"/>
+    <circle cx="8" cy="8.5" r="0.6"/>
+    <circle cx="12" cy="8.5" r="0.6"/>
+    
+    </svg>
+    
+    <div>
+        <h3>Configura tu aplicación</h3>
+        <p>Introduce la dirección DICOMweb, configura la autenticación
+        y verifica la confianza del certificado HTTPS.</p>
+    </div>
+</div>
+
+<div class="step" style="--color:#BEB7EE">
+    <div class="number">4</div>
+    <svg class="guide-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <ellipse cx="19" cy="8" rx="15" ry="5"/>
+    <path d="M4 8v26c0 3 7 5 15 5M4 17c0 3 7 5 15 5 6 0 12-1 15-3"/>
+    <path d="M4 26c0 3 7 5 15 5M34 8v11"/>
+    <circle cx="32" cy="31" r="10"/>
+    <path d="M39 38l7 7"/>
+    
+    </svg>
+    
+    <div>
+        <h3>Consulta los estudios — QIDO-RS</h3>
+        <p>Busca imágenes por modalidad, identificador del sujeto
+        o identificadores únicos DICOM.</p>
+    </div>
+</div>
+
+<div class="step" style="--color:#ABBFF0">
+    <div class="number">5</div>
+    <svg class="guide-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <path d="M13 31H10a8 8 0 010-16 14 14 0 0127-2 9 9 0 011 18h-3"/>
+    <path d="M24 19v20M16 31l8 8 8-8"/>
+    <path d="M10 39v5h28v-5"/>
+    
+    </svg>
+    
+    <div>
+        <h3>Recupera las imágenes — WADO-RS</h3>
+        <p>Obtén los objetos DICOM y cárgalos en tu aplicación
+        o entorno de procesamiento.</p>
+    </div>
+</div>
+
+<div class="step" style="--color:#A3D1F2">
+    <div class="number">6</div>
+    <svg class="guide-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <rect x="3" y="4" width="29" height="12" rx="3"/>
+    <rect x="3" y="19" width="24" height="12" rx="3"/>
+    <rect x="3" y="34" width="24" height="11" rx="3"/>
+    <path d="M8 10h2M8 25h2M8 39h2M15 10h11M15 25h6M15 39h6"/>
+    <path d="M33 20l2-4h6l2 4 4 2v6l-4 2-2 4h-6l-2-4-4-2v-6Z"/>
+    <circle cx="38" cy="25" r="4"/>
+    
+    </svg>
+    
+    <div>
+        <h3>Procesa y almacena — STOW-RS</h3>
+        <p>Ejecuta tu algoritmo y almacena los resultados
+        como objetos DICOM válidos cuando corresponda.</p>
+    </div>
+</div>
+
+<div class="step" style="--color:#92D9F5">
+    <div class="number">7</div>
+    <svg class="guide-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <path d="M9 3h21l10 10v30a3 3 0 01-3 3H9a3 3 0 01-3-3V6a3 3 0 013-3Z"/>
+    <path d="M30 3v10h10M13 18h19M13 24h13"/>
+    <circle cx="25" cy="35" r="8"/>
+    <path d="M21 35l3 3 5-6"/>
+    
+    </svg>
+    
+    <div>
+        <h3>Verifica los resultados</h3>
+        <p>Comprueba que los objetos quedaron almacenados,
+        asociados al estudio correcto y que sus referencias
+        se mantienen.</p>
+    </div>
+</div>
+
+</div>
+
+
+
+<h2>Comprobación de acceso a la API</h2>
+
+<p>
+Realiza una consulta de prueba al repositorio mediante el servicio
+QIDO-RS. Si la conexión y la autenticación son correctas,
+el servidor devolverá una respuesta en formato DICOM JSON.
+</p>
+
+<a class="button"
+   href="/dicom-web/studies?limit=5"
+   target="_blank"
+   rel="noopener">
+   Consultar API DICOMweb ↗
+</a>
+
+<p style="font-size:13px;color:#617487;margin-top:14px;">
+La respuesta contiene metadatos de hasta cinco estudios.
+Este formato está diseñado para su interpretación mediante
+aplicaciones externas y lenguajes de programación.
+</p>
+
+<h2>Documentación técnica</h2>
+<p>Despliega las secciones según tus necesidades.</p>
+
+<details>
+
+    <summary style="--doc-color:#F2B8DB">
+        <span class="doc-number">1</span>
+        <span class="doc-title">Requisitos y configuración</span>
+        <svg class="doc-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <rect x="16" y="3" width="16" height="12" rx="2"/>
+    <path d="M24 15v10M18 19h12M10 29v-4h28v4"/>
+    <rect x="2" y="29" width="16" height="12" rx="2"/>
+    <rect x="30" y="29" width="16" height="12" rx="2"/>
+    <path d="M10 41v4M38 41v4M5 45h10M33 45h10"/>
+    
+    </svg>
+    </summary>
+    
+
+<p>El sistema es independiente del lenguaje de programación.
+La aplicación debe implementar los servicios DICOMweb necesarios
+de manera nativa, mediante bibliotecas o utilizando un adaptador.</p>
+
+<table>
+<tr><th>Parámetro</th><th>Configuración</th></tr>
+<tr><td>Servidor</td><td>@RIS_PACS_SERVER_IP@</td></tr>
+<tr><td>Puerto</td><td>443</td></tr>
+<tr><td>Protocolo</td><td>HTTPS</td></tr>
+<tr><td>Autenticación</td><td>HTTP Basic</td></tr>
+<tr><td>QIDO-RS Root</td><td>/dicom-web</td></tr>
+<tr><td>WADO-RS Root</td><td>/dicom-web</td></tr>
+<tr><td>STOW-RS Root</td><td>/dicom-web</td></tr>
+<tr><td>Estándar</td><td>DICOM PS3.18</td></tr>
+</table>
+
+<p>Para consultar metadatos se necesita un cliente HTTP compatible.
+Para procesar imágenes también se requiere soporte para los objetos
+DICOM y sus sintaxis de transferencia. Para almacenar resultados,
+se deben generar objetos DICOM válidos.</p>
+
+<div class="note">
+El servidor utiliza actualmente un certificado autofirmado.
+Solicita al administrador el certificado público verificado
+y configura su confianza en tu aplicación.
+No desactives la verificación HTTPS como procedimiento habitual.
+</div>
+
+</details>
+
+<details>
+
+    <summary style="--doc-color:#E7BCE9">
+        <span class="doc-number">2</span>
+        <span class="doc-title">Referencia universal de la API</span>
+        <svg class="doc-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <path d="M24 3L42 10v13c0 11-9 18-18 23C15 41 6 34 6 23V10Z"/>
+    <rect x="15" y="20" width="18" height="15" rx="3"/>
+    <path d="M19 20v-5a5 5 0 0110 0v5"/>
+    <circle cx="24" cy="27" r="2"/>
+    <path d="M24 29v3"/>
+    
+    </svg>
+    </summary>
+    
+
+<p>Agrega las siguientes rutas a la URL base.
+Sustituye los valores entre llaves por identificadores DICOM reales.</p>
+
+<table>
+<tr><th>Operación</th><th>Método y ruta</th></tr>
+<tr><td>Buscar estudios</td><td>GET /studies</td></tr>
+<tr><td>Filtrar modalidad</td><td>GET /studies?ModalitiesInStudy=MR</td></tr>
+<tr><td>Filtrar sujeto</td><td>GET /studies?PatientID=ID</td></tr>
+<tr><td>Buscar series</td><td>GET /studies/{studyUID}/series</td></tr>
+<tr><td>Buscar instancias</td><td>GET /studies/{studyUID}/series/{seriesUID}/instances</td></tr>
+<tr><td>Recuperar estudio</td><td>GET /studies/{studyUID}</td></tr>
+<tr><td>Recuperar serie</td><td>GET /studies/{studyUID}/series/{seriesUID}</td></tr>
+<tr><td>Recuperar instancia</td><td>GET /studies/{studyUID}/series/{seriesUID}/instances/{instanceUID}</td></tr>
+<tr><td>Obtener metadatos</td><td>GET /studies/{studyUID}/metadata</td></tr>
+<tr><td>Almacenar objetos</td><td>POST /studies</td></tr>
+</table>
+
+<h3>Formatos de comunicación</h3>
+
+<table>
+<tr><th>Servicio</th><th>Formato HTTP</th></tr>
+<tr><td>QIDO-RS</td><td>Accept: application/dicom+json</td></tr>
+<tr><td>WADO-RS</td><td>Accept: multipart/related; type="application/dicom"</td></tr>
+<tr><td>Metadatos WADO-RS</td><td>Accept: application/dicom+json</td></tr>
+<tr><td>STOW-RS</td><td>Content-Type: multipart/related; type="application/dicom"; boundary=...</td></tr>
+</table>
+
+<p>En WADO-RS se deben separar las partes MIME de la respuesta.
+En STOW-RS se debe construir un mensaje multipart válido,
+con una parte por objeto DICOM.</p>
+
+<h3>Ejemplo de solicitud HTTP</h3>
+<pre>GET /dicom-web/studies HTTP/1.1
+Host: @RIS_PACS_SERVER_IP@
+Accept: application/dicom+json
+Authorization: Basic [credencial codificada]</pre>
+
+</details>
+
+<details>
+
+    <summary style="--doc-color:#D5B8EE">
+        <span class="doc-number">3</span>
+        <span class="doc-title">Lenguajes y aplicaciones compatibles</span>
+        <svg class="doc-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <rect x="3" y="5" width="42" height="31" rx="4"/>
+    <path d="M3 12h42M18 20l-6 5 6 5M30 20l6 5-6 5M26 18l-4 14"/>
+    <path d="M24 36v8M15 44h18"/>
+    <circle cx="8" cy="8.5" r="0.6"/>
+    <circle cx="12" cy="8.5" r="0.6"/>
+    
+    </svg>
+    </summary>
+    
+
+<table>
+<tr><th>Entorno</th><th>Alternativa de integración</th></tr>
+<tr><td>Python</td><td>requests, dicomweb-client, pydicom</td></tr>
+<tr><td>3D Slicer</td><td>Consola Python y módulos DICOM</td></tr>
+<tr><td>MATLAB</td><td>Cliente HTTP y herramientas DICOM</td></tr>
+<tr><td>JavaScript</td><td>fetch, Axios, clientes DICOMweb</td></tr>
+<tr><td>Java</td><td>HttpClient, dcm4che</td></tr>
+<tr><td>C# / .NET</td><td>HttpClient, fo-dicom</td></tr>
+<tr><td>C++</td><td>libcurl, DCMTK</td></tr>
+<tr><td>R, Julia y Go</td><td>Bibliotecas HTTP y DICOM compatibles</td></tr>
+</table>
+
+<p>Python y 3D Slicer fueron utilizados en las pruebas
+experimentales del sistema. Los demás entornos son alternativas
+de integración sujetas a sus capacidades y validación específica.</p>
+
+<p>Una aplicación sin soporte DICOMweb puede utilizar
+un adaptador externo para recuperar, convertir y enviar datos.
+Los programas que solo admiten DICOM DIMSE no pueden utilizar
+directamente esta URL.</p>
+
+<p>Las aplicaciones web alojadas en otro origen podrían
+requerir una configuración adicional de CORS.</p>
+
+</details>
+
+<details>
+
+    <summary style="--doc-color:#BEB7EE">
+        <span class="doc-number">4</span>
+        <span class="doc-title">Ejemplos prácticos de integración</span>
+        <svg class="doc-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <ellipse cx="19" cy="8" rx="15" ry="5"/>
+    <path d="M4 8v26c0 3 7 5 15 5M4 17c0 3 7 5 15 5 6 0 12-1 15-3"/>
+    <path d="M4 26c0 3 7 5 15 5M34 8v11"/>
+    <circle cx="32" cy="31" r="10"/>
+    <path d="M39 38l7 7"/>
+    
+    </svg>
+    </summary>
+    
+
+<h3>Consulta mediante cURL</h3>
+
+<p>Solicita el certificado público verificado al administrador.
+Sustituye USUARIO por tu cuenta autorizada.
+En Windows utiliza curl.exe.</p>
+
+<pre>curl --cacert RIS-PACS.crt --user USUARIO \
+-H "Accept: application/dicom+json" \
+"https://@RIS_PACS_SERVER_IP@/dicom-web/studies"</pre>
+
+<h3>Python: instalación de bibliotecas</h3>
+<pre>python -m pip install requests dicomweb-client "pydicom>=3"</pre>
+
+<h3>Conexión al servidor</h3>
+
+<pre>import requests
+from getpass import getpass
+from dicomweb_client.api import DICOMwebClient
+
+sesion = requests.Session()
+sesion.auth = (input("Usuario: "), getpass("Clave: "))
+sesion.verify = "RIS-PACS.crt"
+
+cliente = DICOMwebClient(
+    url="https://@RIS_PACS_SERVER_IP@/dicom-web",
+    session=sesion
+)</pre>
+
+<h3>Consultar estudios y series</h3>
+
+<pre>estudios = cliente.search_for_studies()
+
+for estudio in estudios:
+    print(estudio["0020000D"]["Value"][0])
+
+uid_estudio = input("StudyInstanceUID: ")
+series = cliente.search_for_series(
+    study_instance_uid=uid_estudio
+)
+
+for serie in series:
+    print(serie["0020000E"]["Value"][0])
+
+uid_serie = input("SeriesInstanceUID: ")</pre>
+
+<h3>Recuperar una serie</h3>
+
+<pre>from pathlib import Path
+
+imagenes = cliente.retrieve_series(
+    study_instance_uid=uid_estudio,
+    series_instance_uid=uid_serie
+)
+
+carpeta = Path("dicom_recuperado")
+carpeta.mkdir(exist_ok=True)
+
+for ds in imagenes:
+    ds.save_as(
+        carpeta / (str(ds.SOPInstanceUID) + ".dcm"),
+        enforce_file_format=True
+    )
+
+print("Instancias recuperadas:", len(imagenes))</pre>
+
+<h3>Almacenar resultados DICOM</h3>
+
+<pre>import pydicom
+
+archivos = list(Path("resultados_dicom").glob("*.dcm"))
+assert archivos, "No hay archivos DICOM"
+
+objetos = [pydicom.dcmread(a) for a in archivos]
+respuesta = cliente.store_instances(datasets=objetos)
+
+print(respuesta)</pre>
+
+<p>Revisa la respuesta por instancia y realiza una nueva
+consulta QIDO-RS para verificar el almacenamiento.</p>
+
+<h3>Integración con 3D Slicer</h3>
+
+<p>Abre el módulo DICOM y configura una base DICOM local.
+Utiliza la consola Python (Ctrl+3).
+Si faltan bibliotecas, instala:</p>
+
+<pre>slicer.util.pip_install("dicomweb-client pydicom")</pre>
+
+<p>Utiliza la conexión Python anterior con una ruta válida
+al certificado y selecciona los UID correspondientes.
+Después de recuperar las imágenes:</p>
+
+<pre>from DICOMLib import DICOMUtils
+
+DICOMUtils.importDicom(
+    str(carpeta.resolve()),
+    slicer.dicomDatabase
+)
+
+nodos = DICOMUtils.loadSeriesByUID([uid_serie])
+print(nodos)</pre>
+
+<p>Realiza el procesamiento mediante Segment Editor u otros
+módulos. Exporta la segmentación como DICOM SEG mediante
+un complemento compatible y utiliza STOW-RS para almacenarla.</p>
+
+<div class="note">
+Los ejemplos reproducen el flujo general probado.
+La configuración con certificado verificado requiere
+que el investigador disponga del certificado autorizado.
+</div>
+
+</details>
+
+<details>
+
+    <summary style="--doc-color:#ABBFF0">
+        <span class="doc-number">5</span>
+        <span class="doc-title">Resultados derivados y trazabilidad</span>
+        <svg class="doc-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <path d="M13 31H10a8 8 0 010-16 14 14 0 0127-2 9 9 0 011 18h-3"/>
+    <path d="M24 19v20M16 31l8 8 8-8"/>
+    <path d="M10 39v5h28v-5"/>
+    
+    </svg>
+    </summary>
+    
+
+<table>
+<tr><th>Identificador</th><th>Etiqueta DICOM</th></tr>
+<tr><td>PatientID</td><td>(0010,0020)</td></tr>
+<tr><td>StudyInstanceUID</td><td>(0020,000D)</td></tr>
+<tr><td>SeriesInstanceUID</td><td>(0020,000E)</td></tr>
+<tr><td>SOPInstanceUID</td><td>(0008,0018)</td></tr>
+</table>
+
+<p>Para incorporar derivados al mismo estudio:</p>
+
+<ul>
+<li>Conservar el StudyInstanceUID correspondiente.</li>
+<li>Generar nuevos identificadores de serie e instancia.</li>
+<li>Referenciar las imágenes originales.</li>
+<li>Conservar la información espacial necesaria.</li>
+<li>No reutilizar los UID originales para objetos diferentes.</li>
+</ul>
+
+<table>
+<tr><th>Resultado</th><th>Objeto DICOM</th></tr>
+<tr><td>Segmentaciones y máscaras</td><td>DICOM SEG</td></tr>
+<tr><td>Mediciones e informes estructurados</td><td>DICOM SR</td></tr>
+<tr><td>Mapas cuantitativos</td><td>DICOM Parametric Map</td></tr>
+<tr><td>Imágenes procesadas</td><td>Objeto DICOM derivado apropiado</td></tr>
+</table>
+
+<h3>Ejemplo experimental validado</h3>
+
+<pre>Estudio de resonancia magnetica
+|
+|-- Serie original MR: 64 instancias
+|-- Segmentacion 1:     1 instancia SEG
+|-- Segmentacion 2:     1 instancia SEG
+
+Total: 3 series y 66 instancias</pre>
+
+<p>Los objetos SEG fueron almacenados y visualizados
+manteniendo su asociación con el estudio original.
+Otros tipos de objetos derivados requieren validación específica.</p>
+
+</details>
+
+<details>
+
+    <summary style="--doc-color:#A3D1F2">
+        <span class="doc-number">6</span>
+        <span class="doc-title">Seguridad y solución de problemas</span>
+        <svg class="doc-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <rect x="3" y="4" width="29" height="12" rx="3"/>
+    <rect x="3" y="19" width="24" height="12" rx="3"/>
+    <rect x="3" y="34" width="24" height="11" rx="3"/>
+    <path d="M8 10h2M8 25h2M8 39h2M15 10h11M15 25h6M15 39h6"/>
+    <path d="M33 20l2-4h6l2 4 4 2v6l-4 2-2 4h-6l-2-4-4-2v-6Z"/>
+    <circle cx="38" cy="25" r="4"/>
+    
+    </svg>
+    </summary>
+    
+
+<ul>
+<li>Utilizar credenciales individuales autorizadas.</li>
+<li>No compartir contraseñas ni incluirlas en código público.</li>
+<li>Trabajar con datos autorizados y debidamente desidentificados.</li>
+<li>Verificar el certificado HTTPS.</li>
+<li>Respetar las restricciones del rol de investigación.</li>
+</ul>
+
+<table>
+<tr><th>Error</th><th>Qué revisar</th></tr>
+<tr><td>200</td><td>Operación correcta.</td></tr>
+<tr><td>202</td><td>STOW con advertencias o fallos parciales.</td></tr>
+<tr><td>400</td><td>Parámetros o solicitud incorrecta.</td></tr>
+<tr><td>401</td><td>Credenciales ausentes o incorrectas.</td></tr>
+<tr><td>403</td><td>Red no autorizada o permiso insuficiente.</td></tr>
+<tr><td>404</td><td>Ruta o identificador inexistente.</td></tr>
+<tr><td>406</td><td>Formato solicitado no admitido.</td></tr>
+<tr><td>409</td><td>Conflicto de almacenamiento.</td></tr>
+<tr><td>413</td><td>Tamaño de solicitud excesivo.</td></tr>
+<tr><td>415</td><td>Formato de contenido no admitido.</td></tr>
+<tr><td>500</td><td>Error interno del servidor.</td></tr>
+<tr><td>TLS</td><td>Revisar certificado y confianza HTTPS.</td></tr>
+</table>
+
+<p>El acceso está limitado a las redes institucionales
+habilitadas. Eduroam, la VPN y el certificado institucional
+requieren coordinación adicional.</p>
+
+</details>
+
+<details>
+
+    <summary style="--doc-color:#92D9F5">
+        <span class="doc-number">7</span>
+        <span class="doc-title">Referencias y documentación oficial</span>
+        <svg class="doc-icon"
+         viewBox="0 0 48 48"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true"
+         focusable="false">
+        
+    <path d="M9 3h21l10 10v30a3 3 0 01-3 3H9a3 3 0 01-3-3V6a3 3 0 013-3Z"/>
+    <path d="M30 3v10h10M13 18h19M13 24h13"/>
+    <circle cx="25" cy="35" r="8"/>
+    <path d="M21 35l3 3 5-6"/>
+    
+    </svg>
+    </summary>
+    
+
+<ul>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/html/part18.html"
+target="_blank" rel="noopener">DICOM PS3.18 — Web Services</a></li>
+<li><a href="https://dicom.nema.org/medical/dicom/current/output/html/part02.html"
+target="_blank" rel="noopener">DICOM PS3.2 — Conformidad</a></li>
+<li><a href="https://orthanc.uclouvain.be/book/plugins/dicomweb.html"
+target="_blank" rel="noopener">Orthanc — DICOMweb</a></li>
+<li><a href="https://dicomweb-client.readthedocs.io/"
+target="_blank" rel="noopener">DICOMweb Client — Python</a></li>
+<li><a href="https://slicer.readthedocs.io/"
+target="_blank" rel="noopener">Documentación de 3D Slicer</a></li>
+</ul>
+
+<p>El sistema ha sido validado para las operaciones
+de consulta, recuperación y almacenamiento evaluadas.
+Esto no implica conformidad con todos los servicios
+y tipos de objetos definidos en el estándar DICOM.</p>
+
+</details>
+
+</main>
+
+<footer>
+Proyecto RIS/PACS orientado a investigación |
+Guía de integración · 2026
+</footer>
+
+
+</body>
+</html>

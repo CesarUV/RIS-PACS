@@ -1,0 +1,1606 @@
+:root {
+    --navy: #593044;
+    --blue: #AD5278;
+    --light: #F8E8EF;
+    --background: #FAF5F7;
+    --text: #40323B;
+    --muted: #897580;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.sidebar {
+    width: 265px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: var(--navy);
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    padding: 10px 15px 35px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #C77D9B;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    margin: 15px 0 5px;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: #EAD0DD;
+    font-size: 13px;
+}
+
+.nav-title {
+    color: #D3A9BF;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 15px;
+}
+
+nav a {
+    display: block;
+    padding: 15px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    color: #F5E7EE;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+nav a:hover, nav a.active {
+    background: #79465F;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #E0BCCF;
+}
+
+main {
+    margin-left: 265px;
+    padding: 30px 40px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.badge {
+    background: var(--light);
+    color: var(--blue);
+    padding: 9px 15px;
+    border-radius: 20px;
+}
+
+.hero {
+    padding: 45px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #593044, #AD5278);
+    color: white;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #F2D3E2;
+}
+
+h1 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #F8E8EF;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #ECDDE5;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 4px 15px #59304408;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #59304415;
+}
+
+.icon {
+    display: inline-block;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--light);
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.card h3 {
+    font-size: 20px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.7;
+    min-height: 55px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: var(--navy);
+}
+
+footer {
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+/* Estética pastel */
+
+:root {
+    --navy: #483747;
+    --blue: #B87C9C;
+    --light: #F8DCE8;
+    --background: #FFFAFC;
+    --text: #483747;
+    --muted: #82717F;
+}
+
+body {
+    background: #FFFAFC;
+}
+
+.sidebar {
+    background: linear-gradient(
+        160deg,
+        #FCE8E6,
+        #F8DCE8,
+        #E5DDF5
+    );
+    color: #483747;
+    border-right: 1px solid #EADCE8;
+}
+
+.brand-icon {
+    background: white;
+    color: #B87C9C;
+}
+
+.brand span,
+.nav-title,
+.sidebar-footer {
+    color: #82717F;
+}
+
+nav a {
+    color: #594657;
+}
+
+nav a:hover,
+nav a.active {
+    background: #FFFFFFB3;
+    color: #483747;
+}
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #FCE8E6,
+        #F8DCE8,
+        #E5DDF5
+    );
+    color: #483747;
+}
+
+.hero p,
+.eyebrow {
+    color: #786174;
+}
+
+.card {
+    background: white;
+    border: 1px solid #F0E3EC;
+    box-shadow: 0 5px 20px #B87C9C0D;
+}
+
+.button {
+    background: #B87C9C;
+    color: white;
+}
+
+.button:hover {
+    background: #98617F;
+}
+
+.icon {
+    background: #F8E8F0;
+    color: #98617F;
+}
+
+
+/* Identidad visual de cada servicio */
+
+.grid .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 4px solid var(--accent);
+    background: linear-gradient(
+        155deg,
+        var(--pastel) 0%,
+        #FFFFFF 65%
+    );
+}
+
+.grid .card:nth-child(1) {
+    --pastel: #F8DCE8;
+    --accent: #DCA6BF;
+    --button: #A65D80;
+    --hover: #884664;
+}
+
+.grid .card:nth-child(2) {
+    --pastel: #E5DDF5;
+    --accent: #C3B1E0;
+    --button: #8064AD;
+    --hover: #654A90;
+}
+
+.grid .card:nth-child(3) {
+    --pastel: #DCEFE7;
+    --accent: #A6CDBB;
+    --button: #4E806D;
+    --hover: #386552;
+}
+
+.grid .card .icon {
+    background: var(--pastel);
+    color: var(--button);
+    border: 1px solid var(--accent);
+}
+
+.grid .card .button {
+    background: var(--button);
+    margin-top: auto;
+}
+
+.grid .card .button:hover {
+    background: var(--hover);
+}
+
+.grid .card h3 {
+    line-height: 1.4;
+}
+
+.grid .card p {
+    margin-bottom: 25px;
+}
+
+
+/* Diseño editorial inspirado en carpetas */
+
+:root {
+    --navy: #50392C;
+    --blue: #604332;
+    --light: #D5E5F5;
+    --background: #FAF8F3;
+    --text: #50392C;
+    --muted: #796D63;
+}
+
+body {
+    background: #FAF8F3;
+}
+
+.sidebar {
+    background: #D5E5F5;
+    color: #50392C;
+    border-right: 1px solid #C4D7E9;
+}
+
+.brand-icon {
+    background: #FAF8F3;
+    color: #604332;
+    border: 1px solid #B9CDDF;
+}
+
+.brand h2 {
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.brand span,
+.nav-title,
+.sidebar-footer {
+    color: #66594F;
+}
+
+nav a {
+    color: #50392C;
+}
+
+nav a:hover,
+nav a.active {
+    background: #FFFFFFB3;
+    color: #50392C;
+}
+
+.hero {
+    background: #FFFFFF;
+    border: 1px solid #E8DFD3;
+    border-radius: 8px;
+    color: #50392C;
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 12px;
+    height: 100%;
+    background: #BDD5E8;
+}
+
+.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 42px;
+}
+
+.hero p,
+.eyebrow {
+    color: #796D63;
+}
+
+main > h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 30px;
+    margin-bottom: 40px;
+}
+
+.grid {
+    gap: 28px;
+    padding-top: 22px;
+}
+
+.grid .card {
+    position: relative;
+    background: var(--folder);
+    border: 1px solid var(--folder-border);
+    border-radius: 0 10px 10px 10px;
+    padding: 28px;
+    min-height: 290px;
+    box-shadow: 0 6px 12px #50392C0D;
+}
+
+.grid .card::before {
+    content: "";
+    position: absolute;
+    top: -23px;
+    left: -1px;
+    width: 42%;
+    height: 24px;
+    background: var(--folder);
+    border: 1px solid var(--folder-border);
+    border-bottom: none;
+    border-radius: 10px 15px 0 0;
+}
+
+.grid .card:nth-child(1) {
+    --folder: #BDD5E8;
+    --folder-border: #A8C3D8;
+}
+
+.grid .card:nth-child(2) {
+    --folder: #E5D5BD;
+    --folder-border: #D0BFA5;
+}
+
+.grid .card:nth-child(3) {
+    --folder: #EEDBD5;
+    --folder-border: #DCC5BD;
+}
+
+.grid .card .icon {
+    background: #FFFFFF80;
+    color: #50392C;
+    border: 1px solid #FFFFFF80;
+    border-radius: 5px;
+    padding: 8px 13px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.grid .card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+    color: #50392C;
+}
+
+.grid .card p {
+    color: #594D44;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.grid .card .button {
+    background: #604332;
+    color: white;
+    border-radius: 25px;
+    padding: 12px 20px;
+}
+
+.grid .card .button:hover {
+    background: #3F2B20;
+}
+
+.badge {
+    background: #E5D5BD;
+    color: #50392C;
+}
+
+footer {
+    color: #796D63;
+    border-top: 1px solid #E5D5BD;
+    padding-top: 25px;
+}
+
+@media (max-width: 900px) {
+    .grid {
+        gap: 50px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+
+
+/* Identidad visual médica */
+
+:root {
+    --navy: #31596A;
+    --blue: #376C88;
+    --light: #C4DEF0;
+    --background: #FAF8F3;
+    --text: #304A56;
+    --muted: #65747C;
+}
+
+.sidebar {
+    background: #A9CEE9;
+    color: #284A60;
+    border-right: 1px solid #91BBD8;
+}
+
+.brand-icon {
+    width: 70px;
+    height: 70px;
+    background: #FFFFFF80;
+    border: 1px solid #FFFFFF;
+    border-radius: 14px;
+}
+
+.brand-icon img {
+    width: 54px;
+    height: 54px;
+}
+
+.brand span,
+.nav-title,
+.sidebar-footer {
+    color: #3D6075;
+}
+
+nav a {
+    color: #284A60;
+}
+
+nav a:hover,
+nav a.active {
+    background: #FFFFFFB3;
+    color: #284A60;
+}
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #FFFFFF,
+        #DCECF7,
+        #B8D8EE
+    );
+    color: #284A60;
+    border-color: #C4DEF0;
+}
+
+.hero::after {
+    background: #76ACD0;
+}
+
+.hero p,
+.eyebrow {
+    color: #476779;
+}
+
+.grid .card:nth-child(1) {
+    --folder: #91BCD9;
+    --folder-border: #76A7C8;
+    --illustration: url("../assets/resonancia.svg");
+}
+
+.grid .card:nth-child(2) {
+    --folder: #DCC5A3;
+    --folder-border: #C6AE8A;
+    --illustration: url("../assets/estetoscopio.svg");
+}
+
+.grid .card:nth-child(3) {
+    --folder: #A6C9BA;
+    --folder-border: #8BB5A4;
+    --illustration: url("../assets/conexion.svg");
+}
+
+.grid .card::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 135px;
+    height: 135px;
+    background-image: var(--illustration);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.16;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.grid .card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.grid .card h3 {
+    color: #293F49;
+}
+
+.grid .card p {
+    color: #354A50;
+}
+
+.grid .card .icon {
+    color: #31596A;
+    background: #FFFFFF80;
+}
+
+.grid .card .button {
+    background: #31596A;
+    color: white;
+}
+
+.grid .card .button:hover {
+    background: #234352;
+}
+
+.badge {
+    background: #DCECF7;
+    color: #31596A;
+}
+
+footer {
+    border-color: #C4DEF0;
+    color: #65747C;
+}
+
+
+/* Pie de página institucional */
+
+footer {
+    margin-top: 50px;
+    padding: 25px 20px;
+    text-align: center;
+    border-top: 1px solid #C4DEF0;
+}
+
+.university-logo {
+    display: block;
+    width: 190px;
+    max-width: 80%;
+    height: auto;
+    margin: 0 auto 18px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #65747C;
+    margin: 6px 0;
+    letter-spacing: 0.5px;
+}
+
+
+/* Portal principal sin menú lateral */
+
+.portal-home {
+    background: #FAF8F3;
+}
+
+.portal-home .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 5%;
+    background: #A9CEE9;
+    border-bottom: 1px solid #91BBD8;
+    gap: 20px;
+}
+
+.topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.topbar-brand img {
+    width: 58px;
+    height: 58px;
+}
+
+.topbar-brand h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 26px;
+    margin: 0 0 5px;
+    color: #284A60;
+}
+
+.topbar-brand span,
+.topbar-institution {
+    font-size: 13px;
+    color: #3D6075;
+}
+
+.portal-home main {
+    margin: 0 auto;
+    max-width: 1500px;
+    padding: 35px 5%;
+}
+
+.portal-home .hero {
+    padding: 45px;
+}
+
+.portal-home .grid {
+    gap: 35px;
+    padding-top: 35px;
+    perspective: 1200px;
+}
+
+/* Colores individuales */
+
+.portal-home .card:nth-child(1) {
+    --folder: #91BCD9;
+    --folder-back: #709DBD;
+    --folder-border: #719FBE;
+    --folder-light: #B1D4EB;
+    --button: #477C9F;
+    --button-hover: #356482;
+}
+
+.portal-home .card:nth-child(2) {
+    --folder: #DCC5A3;
+    --folder-back: #BDA17A;
+    --folder-border: #BDA17A;
+    --folder-light: #EDDBC1;
+    --button: #A28760;
+    --button-hover: #856D4B;
+}
+
+.portal-home .card:nth-child(3) {
+    --folder: #A6C9BA;
+    --folder-back: #7DAA96;
+    --folder-border: #7DAA96;
+    --folder-light: #C6DFD4;
+    --button: #5D907B;
+    --button-hover: #467461;
+}
+
+/* Estructura tridimensional */
+
+.portal-home .grid .card {
+    isolation: isolate;
+    position: relative;
+    min-height: 320px;
+    padding: 30px;
+    background: var(--folder-back);
+    border: 1px solid var(--folder-border);
+    border-radius: 0 14px 14px 14px;
+    box-shadow:
+        0 12px 0 -6px var(--folder-back),
+        0 18px 25px #284A6020;
+    transform-style: preserve-3d;
+    transition: transform .35s ease,
+                box-shadow .35s ease;
+}
+
+/* Pestaña posterior */
+
+.portal-home .grid .card::before {
+    background: var(--folder-back);
+    height: 27px;
+    top: -26px;
+    width: 43%;
+}
+
+/* Ilustración médica */
+
+.portal-home .grid .card::after {
+    opacity: .20;
+    width: 150px;
+    height: 150px;
+    bottom: 12px;
+    right: 12px;
+    z-index: 1;
+}
+
+/* Hojas interiores */
+
+.folder-paper {
+    position: absolute !important;
+    inset: 5px 13px 15px;
+    background: #FFFDF8;
+    border: 1px solid #FFFFFF;
+    border-radius: 7px;
+    box-shadow: 0 -4px 0 #FFFFFF80;
+    z-index: -2 !important;
+    transition: transform .35s ease;
+    pointer-events: none;
+}
+
+/* Cubierta frontal */
+
+.folder-cover {
+    position: absolute !important;
+    inset: 15px -1px -1px;
+    background: linear-gradient(
+        145deg,
+        var(--folder-light),
+        var(--folder) 55%
+    );
+    border: 1px solid var(--folder-border);
+    border-radius: 8px 8px 14px 14px;
+    box-shadow: inset 0 2px 0 #FFFFFF60;
+    transform-origin: center bottom;
+    z-index: -1 !important;
+    transition: transform .35s ease;
+    pointer-events: none;
+}
+
+/* Animación de apertura */
+
+.portal-home .grid .card:hover,
+.portal-home .grid .card:focus-within {
+    transform: translateY(-6px);
+    box-shadow:
+        0 12px 0 -6px var(--folder-back),
+        0 25px 35px #284A6030;
+}
+
+.portal-home .card:hover .folder-cover,
+.portal-home .card:focus-within .folder-cover {
+    transform: perspective(650px) rotateX(-18deg);
+}
+
+.portal-home .card:hover .folder-paper,
+.portal-home .card:focus-within .folder-paper {
+    transform: translateY(-16px);
+}
+
+.portal-home .grid .card:active {
+    transform: translateY(-2px) scale(.985);
+}
+
+/* Botones individuales */
+
+.portal-home .grid .card .button {
+    background: var(--button);
+    color: white;
+    border: 1px solid #FFFFFF40;
+    box-shadow: 0 3px 6px #00000012;
+    transition: background .2s, transform .2s;
+}
+
+.portal-home .grid .card .button:hover {
+    background: var(--button-hover);
+    transform: translateY(-2px);
+}
+
+.portal-home .grid .card .icon {
+    background: #FFFFFF90;
+    color: #304A56;
+}
+
+.portal-home footer {
+    margin-top: 65px;
+}
+
+@media (max-width: 900px) {
+    .portal-home .topbar {
+        flex-wrap: wrap;
+    }
+
+    .portal-home .grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .portal-home .hero {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-home .card,
+    .portal-home .folder-cover,
+    .portal-home .folder-paper,
+    .portal-home .button {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* Paleta editorial institucional */
+
+.portal-home {
+    background: #F8F5ED;
+    color: #45433F;
+}
+
+/* Encabezado superior */
+
+.portal-home .topbar {
+    background: #CADFF5;
+    border-bottom: 1px solid #B7CDE3;
+}
+
+.topbar-brand h2 {
+    color: #45433F;
+}
+
+.topbar-brand span,
+.topbar-institution {
+    color: #626D78;
+}
+
+/* Bienvenida con degradado vertical */
+
+.portal-home .hero {
+    background: linear-gradient(
+        to bottom,
+        #CADFF5 0%,
+        #E5EDF5 45%,
+        #FCFAF6 100%
+    );
+    border: 1px solid #D5DFE8;
+    box-shadow: none;
+}
+
+.portal-home .hero h1,
+.portal-home main h2 {
+    color: #45433F;
+}
+
+.portal-home .hero p {
+    color: #66635E;
+}
+
+.portal-home .eyebrow {
+    color: #64798C;
+}
+
+/* Carpeta Orthanc: azul empolvado */
+
+.portal-home .card:nth-child(1) {
+    --folder: #94B9D2;
+    --folder-back: #7EA4BF;
+    --folder-border: #7EA4BF;
+    --folder-light: #B4CFE1;
+    --button: #527C99;
+    --button-hover: #426983;
+}
+
+/* Carpeta GNU Health: beige arena */
+
+.portal-home .card:nth-child(2) {
+    --folder: #D5C2A5;
+    --folder-back: #BDA88A;
+    --folder-border: #BDA88A;
+    --folder-light: #E6D8C3;
+    --button: #8B7659;
+    --button-hover: #756249;
+}
+
+/* Carpeta DICOMweb: celeste suave */
+
+.portal-home .card:nth-child(3) {
+    --folder: #B7CEE6;
+    --folder-back: #98B3CF;
+    --folder-border: #98B3CF;
+    --folder-light: #D1E0EF;
+    --button: #5B7796;
+    --button-hover: #496581;
+}
+
+/* Acabado de papel y profundidad */
+
+.portal-home .folder-cover {
+    background: linear-gradient(
+        to bottom,
+        var(--folder-light) 0%,
+        var(--folder) 65%
+    );
+    box-shadow:
+        inset 0 2px 0 #FFFFFF80,
+        0 4px 8px #45433F12;
+}
+
+.portal-home .folder-paper {
+    background: #FFFDF8;
+}
+
+.portal-home .grid .card h3 {
+    color: #45433F;
+}
+
+.portal-home .grid .card p {
+    color: #45433F;
+}
+
+.portal-home .grid .card .button {
+    background: var(--button);
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.portal-home .grid .card .button:hover {
+    background: var(--button-hover);
+}
+
+/* Pie de página */
+
+.portal-home footer {
+    border-top: 1px solid #DDD6CA;
+}
+
+.portal-home footer p {
+    color: #77716A;
+}
+
+
+/* Eliminar encabezado secundario redundante */
+
+.portal-home main > header {
+    display: none;
+}
+
+.portal-home main {
+    padding-top: 25px;
+}
+
+.portal-home .hero {
+    margin-top: 0;
+}
+
+
+/* Carpeta DICOMweb — verde salvia */
+
+.portal-home .card:nth-child(3) {
+    --folder: #7A9B8F;
+    --folder-back: #66877B;
+    --folder-border: #66877B;
+    --folder-light: #A8C1B6;
+    --button: #4C7063;
+    --button-hover: #3D5D51;
+}
+
+.portal-home .card:nth-child(3) h3,
+.portal-home .card:nth-child(3) p {
+    color: #293F36;
+}
+
+
+/* Nueva paleta pastel */
+
+/* Orthanc — Smoke */
+
+.portal-home .card:nth-child(1) {
+    --folder: #A6B7BC;
+    --folder-back: #8B9FA6;
+    --folder-border: #8B9FA6;
+    --folder-light: #C5D2D6;
+    --button: #526C76;
+    --button-hover: #435B64;
+}
+
+/* GNU Health — Blush */
+
+.portal-home .card:nth-child(2) {
+    --folder: #F3D0C2;
+    --folder-back: #D6AA9A;
+    --folder-border: #D6AA9A;
+    --folder-light: #F9E1D8;
+    --button: #A06C5B;
+    --button-hover: #875748;
+}
+
+/* DICOMweb — Duck Egg */
+
+.portal-home .card:nth-child(3) {
+    --folder: #C1D8D0;
+    --folder-back: #9CBDB3;
+    --folder-border: #9CBDB3;
+    --folder-light: #DCEAE4;
+    --button: #477C7D;
+    --button-hover: #396566;
+}
+
+/* Textos de las carpetas */
+
+.portal-home .grid .card h3 {
+    color: #354346;
+}
+
+.portal-home .grid .card p {
+    color: #454C4D;
+}
+
+
+/* =========================================
+   IDENTIDAD VISUAL — MENTA Y VAINILLA
+   ========================================= */
+
+:root {
+    --mint: #B4DCD4;
+    --green: #7A9B8F;
+    --pink: #CA9385;
+    --blush: #F2D6CC;
+    --tan: #D8B99F;
+    --vanilla: #F2EAE0;
+    --black: #292421;
+
+    --navy: #456B60;
+    --blue: #527B70;
+    --light: #B4DCD4;
+    --background: #F2EAE0;
+    --text: #292421;
+    --muted: #706B64;
+}
+
+/* Fondo general */
+
+body,
+.portal-home {
+    background: var(--vanilla);
+    color: var(--black);
+}
+
+/* Encabezado principal */
+
+.portal-home .topbar {
+    background: var(--mint);
+    border-bottom: 1px solid #9BC5BA;
+}
+
+.topbar-brand h2 {
+    color: #304D44;
+}
+
+.topbar-brand span,
+.topbar-institution {
+    color: #456B60;
+}
+
+/* Bienvenida: degradado vertical */
+
+.hero,
+.portal-home .hero {
+    background: linear-gradient(
+        to bottom,
+        #B4DCD4 0%,
+        #D8E8DF 45%,
+        #F2EAE0 100%
+    );
+    border: 1px solid #B4D1C6;
+    border-left: none;
+    border-right: none;
+    box-shadow: none;
+}
+
+.hero h1,
+.portal-home .hero h1,
+.portal-home main h2 {
+    color: var(--black);
+}
+
+.hero p,
+.portal-home .hero p {
+    color: #5B665E;
+}
+
+.eyebrow,
+.portal-home .eyebrow {
+    color: #527B70;
+}
+
+/* Orthanc — Green */
+
+.portal-home .card:nth-child(1) {
+    --folder: #7A9B8F;
+    --folder-back: #628478;
+    --folder-border: #628478;
+    --folder-light: #A9C1B5;
+    --button: #456B60;
+    --button-hover: #345449;
+}
+
+/* GNU Health — Tan */
+
+.portal-home .card:nth-child(2) {
+    --folder: #D8B99F;
+    --folder-back: #BA987C;
+    --folder-border: #BA987C;
+    --folder-light: #EBD5C2;
+    --button: #8A6B52;
+    --button-hover: #74573F;
+}
+
+/* DICOMweb — Pink */
+
+.portal-home .card:nth-child(3) {
+    --folder: #CA9385;
+    --folder-back: #B17C70;
+    --folder-border: #B17C70;
+    --folder-light: #E8BDB2;
+    --button: #925E53;
+    --button-hover: #784A40;
+}
+
+/* Acabado de las carpetas */
+
+.portal-home .folder-cover {
+    background: linear-gradient(
+        to bottom,
+        var(--folder-light),
+        var(--folder) 75%
+    );
+}
+
+.portal-home .folder-paper {
+    background: #FFFCF7;
+}
+
+.portal-home .grid .card h3,
+.portal-home .grid .card p {
+    color: #292421;
+}
+
+.portal-home .grid .card .button {
+    background: var(--button);
+    color: white;
+}
+
+.portal-home .grid .card .button:hover {
+    background: var(--button-hover);
+}
+
+/* Manual DICOMweb */
+
+.sidebar {
+    background: var(--mint);
+    border-color: #9BC5BA;
+}
+
+.sidebar .brand h2,
+.sidebar .brand span,
+.sidebar nav a,
+.sidebar .nav-title,
+.sidebar-footer {
+    color: #304D44;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #DDEDE7;
+    color: #304D44;
+}
+
+.manual-section {
+    background: #FFFCF7;
+    border-color: #D8CFC3;
+}
+
+.manual-section h2,
+.manual-section h3 {
+    color: #456B60;
+}
+
+.endpoint {
+    background: #D5E8E0;
+    border-color: #A9C9BC;
+}
+
+.endpoint small {
+    color: #456B60;
+}
+
+.connection-flow span {
+    background: #B4DCD4;
+    color: #304D44;
+}
+
+.manual th {
+    background: #B4DCD4;
+    color: #304D44;
+}
+
+.manual th,
+.manual td {
+    border-color: #DDD6CA;
+}
+
+.qido {
+    background: #D5E8E0;
+}
+
+.wado {
+    background: #EBD5C2;
+}
+
+.stow {
+    background: #F2D6CC;
+}
+
+.notice {
+    background: #F2E2D5;
+    border-left-color: #CA9385;
+}
+
+.manual pre {
+    background: #344D44;
+    color: #F8F5ED;
+}
+
+.manual .button {
+    background: #456B60;
+    color: white;
+}
+
+/* Pie de página institucional */
+
+footer,
+.portal-home footer {
+    border-top-color: #D8CFC3;
+}
+
+footer p,
+.portal-home footer p {
+    color: #706B64;
+}
+
+
+/* =========================================
+   IDENTIDAD VISUAL — AZUL, ROSA Y LAVANDA
+   ========================================= */
+
+:root {
+    --navy: #345B87;
+    --blue: #4D82BC;
+    --light: #C4DAFA;
+    --background: #F8F9FC;
+    --text: #34435A;
+    --muted: #697589;
+}
+
+/* Fondo general */
+
+body,
+.portal-home {
+    background: #F8F9FC;
+    color: #34435A;
+}
+
+/* Encabezado superior */
+
+.portal-home .topbar {
+    background: #C4DAFA;
+    border-bottom: 1px solid #B4CBE9;
+}
+
+.topbar-brand h2 {
+    color: #345B87;
+}
+
+.topbar-brand span,
+.topbar-institution {
+    color: #496788;
+}
+
+/* Bienvenida con degradado vertical */
+
+.hero,
+.portal-home .hero {
+    background: linear-gradient(
+        to bottom,
+        #C4DAFA 0%,
+        #E5EEFC 55%,
+        #F8F9FC 100%
+    );
+    border: none;
+    box-shadow: none;
+}
+
+.hero h1,
+.portal-home .hero h1,
+.portal-home main h2 {
+    color: #345B87;
+}
+
+.hero p,
+.portal-home .hero p {
+    color: #596B83;
+}
+
+.eyebrow,
+.portal-home .eyebrow {
+    color: #4D82BC;
+}
+
+/* Orthanc — Azul pastel */
+
+.portal-home .card:nth-child(1) {
+    --folder: #84B6F4;
+    --folder-back: #6899D4;
+    --folder-border: #6899D4;
+    --folder-light: #B4D3FA;
+    --button: #3D6FA6;
+    --button-hover: #345B87;
+}
+
+/* GNU Health — Rosa pastel */
+
+.portal-home .card:nth-child(2) {
+    --folder: #F3C2EA;
+    --folder-back: #D7A2CD;
+    --folder-border: #D7A2CD;
+    --folder-light: #F5D7EF;
+    --button: #94588C;
+    --button-hover: #794471;
+}
+
+/* DICOMweb — Lavanda pastel */
+
+.portal-home .card:nth-child(3) {
+    --folder: #D9D3F4;
+    --folder-back: #B8AFDF;
+    --folder-border: #B8AFDF;
+    --folder-light: #EAE5FA;
+    --button: #7565A5;
+    --button-hover: #60518E;
+}
+
+/* Cubiertas tridimensionales */
+
+.portal-home .folder-cover {
+    background: linear-gradient(
+        to bottom,
+        var(--folder-light),
+        var(--folder) 75%
+    );
+}
+
+.portal-home .folder-paper {
+    background: #FFFFFF;
+}
+
+.portal-home .grid .card h3,
+.portal-home .grid .card p {
+    color: #34435A;
+}
+
+.portal-home .grid .card .button {
+    background: var(--button);
+    color: white;
+}
+
+.portal-home .grid .card .button:hover {
+    background: var(--button-hover);
+}
+
+/* Manual DICOMweb */
+
+.sidebar {
+    background: #C4DAFA;
+    border-color: #B4CBE9;
+}
+
+.sidebar .brand h2,
+.sidebar .brand span,
+.sidebar nav a,
+.sidebar .nav-title,
+.sidebar-footer {
+    color: #345B87;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #E5EEFC;
+    color: #345B87;
+}
+
+.manual-section {
+    background: #FFFFFF;
+    border-color: #DCE4F0;
+}
+
+.manual-section h2,
+.manual-section h3 {
+    color: #345B87;
+}
+
+.endpoint {
+    background: #E5EEFC;
+    border-color: #C4DAFA;
+}
+
+.endpoint small {
+    color: #345B87;
+}
+
+.connection-flow span {
+    background: #C4DAFA;
+    color: #345B87;
+}
+
+.manual th {
+    background: #C4DAFA;
+    color: #345B87;
+}
+
+.manual th,
+.manual td {
+    border-color: #DCE4F0;
+}
+
+.qido {
+    background: #C4DAFA;
+}
+
+.wado {
+    background: #F5D7EF;
+}
+
+.stow {
+    background: #EAE5FA;
+}
+
+.notice {
+    background: #F5D7EF;
+    border-left-color: #B67EAD;
+}
+
+.manual pre {
+    background: #304B6C;
+    color: #F8F9FC;
+}
+
+.manual .button {
+    background: #3D6FA6;
+    color: white;
+}
+
+/* Pie de página */
+
+footer,
+.portal-home footer {
+    border-top-color: #DCE4F0;
+}
+
+footer p,
+.portal-home footer p {
+    color: #697589;
+}
+

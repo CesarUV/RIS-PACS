@@ -1,0 +1,58 @@
+services:
+  postgres-gnuhealth:
+    image: postgres:16
+    restart: unless-stopped
+    ports:
+    - 127.0.0.1:55432:5432
+    environment:
+      POSTGRES_USER: gnuhealth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir contrasena}
+      POSTGRES_DB: gnuhealth
+    volumes:
+    - ./gnuhealth/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U gnuhealth -d gnuhealth
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  gnuhealth:
+    image: ris-pacs-investigacion/gnuhealth:5.0.6
+    restart: unless-stopped
+    depends_on:
+      postgres-gnuhealth:
+        condition: service_healthy
+    ports:
+    - 127.0.0.1:8000:8000
+    volumes:
+    - ./.runtime/gnuhealth/trytond.conf:/app/config/trytond.conf:ro
+    - ./gnuhealth/docker/attach:/app/attach
+    - ./gnuhealth/docker/parches/health_orthanc.py:/usr/local/lib/python3.12/site-packages/trytond/modules/health_orthanc/health_orthanc.py:ro
+    build:
+      context: ./migracion-docker/gnuhealth
+      dockerfile: Dockerfile
+  nginx:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+    - orthanc
+    - gnuhealth
+    ports:
+    - ${RIS_PACS_SERVER_IP:?Definir IP del servidor}:443:443
+    - 127.0.0.1:443:443
+    - ${RIS_PACS_SERVER_IP:?Definir IP del servidor}:8443:8443
+    - 127.0.0.1:8443:8443
+    - 127.0.0.1:9444:9444
+    volumes:
+    - ./.runtime/nginx/conf.d:/etc/nginx/conf.d:ro
+    - ./.runtime/nginx/ssl:/etc/nginx/ssl:ro
+    - ./.runtime/portal:/var/www/portal:ro
+    - ./nginx/www/orthanc-investigacion:/var/www/orthanc-investigacion:ro
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+      - subnet: ${RIS_PACS_DOCKER_SUBNET:?Definir subred Docker}
+        gateway: ${RIS_PACS_DOCKER_GATEWAY:?Definir gateway Docker}
